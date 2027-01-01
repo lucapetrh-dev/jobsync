@@ -71,8 +71,14 @@ describe("TaskForm Component", () => {
   window.HTMLElement.prototype.hasPointerCapture = vi.fn();
 
   beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-06-15T12:00:00Z"));
     (getCurrentUser as any).mockResolvedValue(mockUser);
     vi.clearAllMocks();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
   });
 
   describe("Add Task Mode", () => {
