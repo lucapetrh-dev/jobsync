@@ -22,6 +22,7 @@ concurrency:
 
 jobs:
   publish:
+    if: github.repository == 'Gsync/jobsync'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
